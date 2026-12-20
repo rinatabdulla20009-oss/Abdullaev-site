@@ -1,73 +1,195 @@
-html>
-<html lang="kk"><!DOCTYPE
+
+<!DOCTYPE html>
+<html lang="kk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABDULLAEV APP</title>
+<title>ABDULLAEV</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 30px 20px;
+  padding: 25px 15px;
   min-height: 100vh;
-  box-sizing: border-box;
   text-align: center;
   font-family: Arial, sans-serif;
   color: white;
-  background: linear-gradient(135deg,#071426,#123d70,#050b19);
+  background: linear-gradient(-45deg,#020617,#123d70,#071426,#172554);
+  background-size: 400% 400%;
+  animation: bg 12s ease infinite;
 }
+
+@keyframes bg {
+  0% {background-position:0 50%}
+  50% {background-position:100% 50%}
+  100% {background-position:0 50%}
+}
+
 h1 {
   color: #38bdf8;
   font-size: 38px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 25px #38bdf8;
   animation: glow 2s infinite alternate;
 }
-p { color: #cbd5e1; line-height: 1.6; }
+
+@keyframes glow {
+  from {text-shadow:0 0 5px #38bdf8}
+  to {text-shadow:0 0 30px #38bdf8}
+}
+
+p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
 .card {
-  margin: 40px auto;
+  max-width: 420px;
+  margin: 35px auto;
   padding: 30px 20px;
-  max-width: 400px;
   border: 1px solid #38bdf8;
   border-radius: 22px;
   background: #ffffff12;
-  box-shadow: 0 0 25px #168bff44;
+  box-shadow: 0 0 30px #168bff55;
   animation: appear 1s ease;
 }
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
 button {
-  padding: 14px 28px;
-  border: 0;
-  border-radius: 12px;
+  padding: 14px 25px;
+  margin: 8px;
+  border: none;
+  border-radius: 14px;
   background: #38bdf8;
   color: #071426;
   font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
 }
-footer { margin-top: 60px; color: #94a3b8; }
-@keyframes glow {
-  from { text-shadow: 0 0 5px #38bdf8; }
-  to { text-shadow: 0 0 25px #38bdf8; }
+
+button:active {
+  transform: scale(.95);
 }
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+
+#game {
+  display: none;
+}
+
+#star {
+  display: inline-block;
+  font-size: 65px;
+  padding: 15px;
+  cursor: pointer;
+  user-select: none;
+  animation: float 1s infinite alternate;
+}
+
+@keyframes float {
+  to {transform:translateY(-12px) rotate(12deg)}
+}
+
+#result {
+  color: #38bdf8;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+footer {
+  margin-top: 50px;
+  color: #94a3b8;
 }
 </style>
 </head>
+
 <body>
 
 <h1>ABDULLAEV</h1>
 <p>WELCOME TO MY WEBSITE</p>
 
-<div class="card">
+<div class="card" id="welcome">
   <h2>Менің жеке парақшам</h2>
   <p>Бұл сайтты өз қолыммен жасадым.</p>
   <h2>Армандар орындалады!</h2>
-  <button onclick="alert('Қош келдіңіз!')">
-    Бастау
-  </button>
+  <button onclick="startGame()">Ойынды бастау 🎮</button>
+</div>
+
+<div class="card" id="game">
+  <h2>⭐ Жұлдызды ұста!</h2>
+  <p>30 секундта көп ұпай жина!</p>
+
+  <h3>Ұпай: <span id="score">0</span></h3>
+  <h3>Уақыт: <span id="time">30</span> сек</h3>
+
+  <div id="star" onclick="collect()">⭐</div>
+
+  <p id="result"></p>
+
+  <button onclick="startGame()">Қайта ойнау 🔄</button>
+  <button onclick="goHome()">Басты бет</button>
 </div>
 
 <footer>© 2026 ABDULLAEV</footer>
 
+<script>
+let score = 0;
+let time = 30;
+let timer;
+let playing = false;
+
+function startGame() {
+  clearInterval(timer);
+
+  score = 0;
+  time = 30;
+  playing = true;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = time;
+  document.getElementById("result").textContent = "";
+  document.getElementById("star").textContent = "⭐";
+
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  timer = setInterval(function() {
+    time--;
+    document.getElementById("time").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      playing = false;
+      document.getElementById("result").textContent =
+        "Ойын аяқталды! Ұпайың: " + score + " 🎉";
+    }
+  }, 1000);
+}
+
+function collect() {
+  if (!playing) return;
+
+  score++;
+  document.getElementById("score").textContent = score;
+
+  const stars = ["⭐","🌟","✨","💫"];
+  document.getElementById("star").textContent =
+    stars[Math.floor(Math.random() * stars.length)];
+}
+
+function goHome() {
+  clearInterval(timer);
+  playing = false;
+  document.getElementById("game").style.display = "none";
+  document.getElementById("welcome").style.display = "block";
+}
+</script>
+
 </body>
 </html>
-
