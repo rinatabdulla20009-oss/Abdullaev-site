@@ -1,0 +1,73 @@
+html>
+<html lang="kk"><!DOCTYPE
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDULLAEV APP</title>
+<style>
+body {
+  margin: 0;
+  padding: 30px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg,#071426,#123d70,#050b19);
+}
+h1 {
+  color: #38bdf8;
+  font-size: 38px;
+  letter-spacing: 3px;
+  animation: glow 2s infinite alternate;
+}
+p { color: #cbd5e1; line-height: 1.6; }
+.card {
+  margin: 40px auto;
+  padding: 30px 20px;
+  max-width: 400px;
+  border: 1px solid #38bdf8;
+  border-radius: 22px;
+  background: #ffffff12;
+  box-shadow: 0 0 25px #168bff44;
+  animation: appear 1s ease;
+}
+button {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 12px;
+  background: #38bdf8;
+  color: #071426;
+  font-size: 16px;
+  font-weight: bold;
+}
+footer { margin-top: 60px; color: #94a3b8; }
+@keyframes glow {
+  from { text-shadow: 0 0 5px #38bdf8; }
+  to { text-shadow: 0 0 25px #38bdf8; }
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<h1>ABDULLAEV</h1>
+<p>WELCOME TO MY WEBSITE</p>
+
+<div class="card">
+  <h2>Менің жеке парақшам</h2>
+  <p>Бұл сайтты өз қолыммен жасадым.</p>
+  <h2>Армандар орындалады!</h2>
+  <button onclick="alert('Қош келдіңіз!')">
+    Бастау
+  </button>
+</div>
+
+<footer>© 2026 ABDULLAEV</footer>
+
+</body>
+</html>
+
